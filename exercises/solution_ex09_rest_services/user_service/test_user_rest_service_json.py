@@ -63,6 +63,8 @@ def test_get_user_found():
 
     # TODO: send the GET request and store the result in a variable named 'response'
     response = requests.get(url, headers=http_headers, auth=creds)
+    # TODO: send the GET request and store the result in a variable named 'response'
+    response = requests.get(url, headers=http_headers, auth=creds)
 
     actual_result = response.json()
 
@@ -99,6 +101,9 @@ def test_add_user_ok():
     # TODO: send the POST request and store the result in a variable named
     #       `response`. Pass the dictionary named user_miles as the JSON data
     response = requests.post(url, headers=http_headers, json=user_miles, auth=creds)
+    # TODO: send the POST request and store the result in a variable named
+    #       `response`. Pass the dictionary named user_miles as the JSON data
+    response = requests.post(url, headers=http_headers, json=user_miles, auth=creds)
 
     print(f'POST status {response.status_code}')
 
@@ -109,6 +114,7 @@ def test_update_user_ok():
     user_miles['middles'] = 'Dewey'
     user_miles['address']['zipcode'] = '10013'
 
+    url = base_url
     # TODO: you'll update an existing user with a PUT request like this:
     #       PUT http://localhost:6544/rest/users
     #       { "email": "miles@jazz.com", "first_name": "Miles", etc. }
@@ -124,6 +130,9 @@ def test_update_user_ok():
         'Content-Type': 'application/json'
     }
 
+    # TODO: send the PUT request and store the result in a variable named 'response'
+    #       Pass the the dictionary named user_miles as the JSON data
+    response = requests.put(url, headers=http_headers, json=user_miles, auth=creds)
     # TODO: send the PUT request and store the result in a variable named 'response'
     #       Pass the the dictionary named user_miles as the JSON data
     response = requests.put(url, headers=http_headers, json=user_miles, auth=creds)
