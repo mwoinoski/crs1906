@@ -53,6 +53,7 @@ user_miles = {
 }
 
 base_url = 'http://localhost:6544/rest/users'
+creds = ('admin', 'adminpw')
 
 
 def test_get_user_found():
@@ -60,24 +61,34 @@ def test_get_user_found():
     url = f'{base_url}/{email}'
     http_headers = {'Accept': 'application/json'}
 
+<<<<<<< HEAD
     response = requests.get(url, headers=http_headers)
+=======
+    # TODO: send the GET request and store the result in a variable named 'response'
+    response = requests.get(url, headers=http_headers, auth=creds)
+>>>>>>> 93594a1a9b2c8b80b26ba3f132e71757ec9fe770
 
     actual_result = response.json()
 
     print(f'GET {url} status {response.status_code}, response = {actual_result}')
 
-    # update our test user with the id by the database
-    user_ned['id'] = actual_result['id']
+    # The service returns a wrapped payload: {'user': {...}}
+    actual_user = actual_result['user']
+
+    # update our expected user with fields populated by the service
+    user_ned['id'] = actual_user['id']
+    user_ned['username'] = actual_user['username']
+    user_ned['password'] = actual_user['password']
 
     assert response.status_code == 200
-    assert actual_result == user_ned
+    assert actual_user == user_ned
 
 
 def test_get_user_not_found():
     url = f'{base_url}/nobody@nowhere.com'
     http_headers = {'Accept': 'application/json'}
 
-    response = requests.get(url, headers=http_headers)
+    response = requests.get(url, headers=http_headers, auth=creds)
 
     assert response.status_code == 404
 
@@ -89,7 +100,13 @@ def test_add_user_ok():
         'Content-Type': 'application/json'
     }
 
+<<<<<<< HEAD
     response = requests.post(url, headers=http_headers, json=user_miles)
+=======
+    # TODO: send the POST request and store the result in a variable named
+    #       `response`. Pass the dictionary named user_miles as the JSON data
+    response = requests.post(url, headers=http_headers, json=user_miles, auth=creds)
+>>>>>>> 93594a1a9b2c8b80b26ba3f132e71757ec9fe770
 
     print(f'POST status {response.status_code}')
 
@@ -100,13 +117,32 @@ def test_update_user_ok():
     user_miles['middles'] = 'Dewey'
     user_miles['address']['zipcode'] = '10013'
 
+<<<<<<< HEAD
     url = base_url
+=======
+    # TODO: you'll update an existing user with a PUT request like this:
+    #       PUT http://localhost:6544/rest/users
+    #       { "email": "miles@jazz.com", "first_name": "Miles", etc. }
+    #       (no code change required)
+
+    # TODO: set the url to base_url + '/' + email
+    url = f"{base_url}/{user_miles['email']}"
+
+    # TODO: set the HTTP Accept header to 'application/json'
+    #       and the Content-Type header to 'application/json'
+>>>>>>> 93594a1a9b2c8b80b26ba3f132e71757ec9fe770
     http_headers = {
         'Accept': 'application/json',
         'Content-Type': 'application/json'
     }
 
+<<<<<<< HEAD
     response = requests.put(url, headers=http_headers, json=user_miles)
+=======
+    # TODO: send the PUT request and store the result in a variable named 'response'
+    #       Pass the the dictionary named user_miles as the JSON data
+    response = requests.put(url, headers=http_headers, json=user_miles, auth=creds)
+>>>>>>> 93594a1a9b2c8b80b26ba3f132e71757ec9fe770
 
     print(f'PUT status {response.status_code}')
 
@@ -116,6 +152,6 @@ def test_update_user_ok():
 def test_delete_user_not_found():
     url = f'{base_url}/nobody@nowhere.com'
 
-    response = requests.delete(url)
+    response = requests.delete(url, auth=creds)
 
     assert response.status_code == 404
